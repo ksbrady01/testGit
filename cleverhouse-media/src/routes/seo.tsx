@@ -252,7 +252,7 @@ function SeoPage() {
         }
         body="Request a free SEO evaluation. We’ll review your keywords, page structure, local visibility, and technical readiness — and show you where the opportunities are."
         primary={{ label: "Request an SEO Evaluation", href: "/seo-evaluation" }}
-        secondary={{ label: "Start a project", href: "/contact" }}
+        secondary={{ label: "Let’s Talk", href: "/contact" }}
       />
     </>
   );

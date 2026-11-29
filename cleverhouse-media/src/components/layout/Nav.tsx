@@ -197,7 +197,7 @@ export function Nav() {
                 href="/contact"
                 className="btn btn-copper hidden whitespace-nowrap px-5! py-3! text-[0.9rem]! sm:inline-flex"
               >
-                <span className="relative">Start a Project</span>
+                <span className="relative">Let’s Talk</span>
               </Link>
               <button
                 type="button"
@@ -400,7 +400,7 @@ function MobileMenu({ open, isActive }: { open: boolean; isActive: (h: string) =
         </div>
         <div data-m-fade className="mt-auto flex flex-col gap-4 pt-12">
           <Link href="/contact" className="btn btn-copper w-full">
-            <span className="relative">Start a Project</span>
+            <span className="relative">Let’s Talk</span>
           </Link>
           <a href={`mailto:${site.email}`} className="text-center text-bone/70">
             {site.email}

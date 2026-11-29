@@ -71,7 +71,7 @@ function WhatWeDoPage() {
           </>
         }
         intro="Strategy, design, technology, and marketing — under one roof and pointed at the same goal. Whether you need a new website, better search visibility, a sharper brand, or everything connected, we build the pieces to work together."
-        primary={{ label: "Start a Project", href: "/contact" }}
+        primary={{ label: "Let’s Talk", href: "/contact" }}
         secondary={{ label: "Free website evaluation", href: "/website-evaluation" }}
       />
 
