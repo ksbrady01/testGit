@@ -124,7 +124,7 @@ export const projects: [Project, Project, Project, Project, ...Project[]] = [
       },
     ],
     services: [
-      "Website design & development",
+      "Smart web design & development",
       "Local SEO",
       "Landing pages",
       "Lead-generation forms",

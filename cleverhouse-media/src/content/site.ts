@@ -9,7 +9,7 @@ export const site = {
   country: "US",
   headline: "We build digital experiences that drive growth.",
   description:
-    "A Texas-based digital agency specializing in strategic web design, comprehensive SEO, and data-driven marketing campaigns that connect you with your ideal audience.",
+    "A Texas-based digital agency specializing in smart web design, comprehensive SEO, and data-driven marketing campaigns that connect you with your ideal audience.",
   philosophy: "We build digital stories that make a difference.",
   // Add real profile URLs here when ready. Empty entries are hidden automatically.
   social: [
@@ -22,20 +22,59 @@ export const site = {
 
 export type NavItem = { label: string; href: string; description?: string };
 
-export const primaryNav: NavItem[] = [
+/** Top-bar items. `menu` items open a dropdown instead of navigating. */
+export type PrimaryNavItem = NavItem & {
+  menu?: "services" | "resources" | "company";
+  /** Hidden on narrower desktop widths (lg) to keep the bar on one line. */
+  wideOnly?: boolean;
+};
+
+export const primaryNav: PrimaryNavItem[] = [
   { label: "Work", href: "/work" },
-  { label: "What We Do", href: "/what-we-do" },
-  { label: "SEO", href: "/seo" },
-  { label: "Digital Marketing", href: "/digital-marketing" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "What We Do", href: "/what-we-do", menu: "services" },
+  { label: "SEO", href: "/seo", wideOnly: true },
+  { label: "Digital Marketing", href: "/digital-marketing", wideOnly: true },
+  { label: "Resources", href: "/insights", menu: "resources" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "We Are CHM", href: "/about", menu: "company" },
+];
+
+/** "Resources" dropdown. */
+export const resourcesMenu: NavItem[] = [
+  {
+    label: "Live Concepts",
+    href: "/live-concepts",
+    description: "Livestreams, launches & virtual events",
+  },
+  {
+    label: "Beyond the Click",
+    href: "/insights",
+    description: "Our blog: field notes on digital growth",
+  },
+  {
+    label: "Website Evaluation",
+    href: "/website-evaluation",
+    description: "A free, honest review of your site",
+  },
+  {
+    label: "SEO Evaluation",
+    href: "/seo-evaluation",
+    description: "See how visible your business really is",
+  },
+];
+
+/** "We Are CHM" dropdown. */
+export const companyMenu: NavItem[] = [
+  { label: "Our Story", href: "/about", description: "Who we are and how we think" },
+  { label: "Contact", href: "/contact", description: "Start a conversation with us" },
+  { label: "Support", href: "/support", description: "Help for current clients" },
 ];
 
 export const serviceNav: NavItem[] = [
   {
-    label: "Web Design & Development",
+    label: "Smart Web Design & Development",
     href: "/services/web-design-development",
-    description: "Custom, conversion-minded websites",
+    description: "AI-powered, SEO-driven, built for leads",
   },
   { label: "SEO & Search Visibility", href: "/seo", description: "Help the right people find you" },
   {
@@ -75,11 +114,14 @@ export const resourceNav: NavItem[] = [
   { label: "Website Evaluation", href: "/website-evaluation" },
   { label: "SEO Evaluation", href: "/seo-evaluation" },
   { label: "Our Process", href: "/process" },
-  { label: "Insights", href: "/insights" },
+  { label: "Beyond the Click (Blog)", href: "/insights" },
+  { label: "Live Concepts", href: "/live-concepts" },
 ];
 
 export const companyNav: NavItem[] = [
-  { label: "About CleverHouse", href: "/about" },
+  { label: "Our Story", href: "/about" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Contact", href: "/contact" },
   { label: "Our Process", href: "/process" },
   { label: "Hosting & Security", href: "/hosting-security" },
   { label: "Support", href: "/support" },
@@ -87,7 +129,7 @@ export const companyNav: NavItem[] = [
 ];
 
 export const serviceInterestOptions = [
-  "Website design & development",
+  "Smart web design & development",
   "SEO & search visibility",
   "Digital marketing",
   "Branding & creative",

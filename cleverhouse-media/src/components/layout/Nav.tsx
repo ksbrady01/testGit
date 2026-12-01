@@ -5,7 +5,15 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { gsap, useGSAP } from "../../lib/gsap";
 import { Logo, LogoMark } from "../brand/Logo";
-import { primaryNav, serviceNav, resourceNav, site } from "../../content/site";
+import {
+  companyMenu,
+  primaryNav,
+  resourcesMenu,
+  serviceNav,
+  site,
+  type NavItem,
+  type PrimaryNavItem,
+} from "../../content/site";
 import { img } from "../../content/images";
 import clsx from "../../lib/clsx";
 import type Lenis from "lenis";
@@ -13,13 +21,20 @@ import type Lenis from "lenis";
 const lenis = () =>
   typeof window !== "undefined" ? (window as unknown as { __lenis?: Lenis }).__lenis : undefined;
 
+type MenuId = NonNullable<PrimaryNavItem["menu"]>;
+
+const dropdownItems: Record<Exclude<MenuId, "services">, NavItem[]> = {
+  resources: resourcesMenu,
+  company: companyMenu,
+};
+
 export function Nav() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [scrolled, setScrolled] = useState(false);
-  const [mega, setMega] = useState(false);
+  const [menu, setMenu] = useState<MenuId | null>(null);
   const [open, setOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
-  const megaTimer = useRef<number>(0);
+  const menuTimer = useRef<number>(0);
 
   // The header stays pinned at all times; scrolling only deepens its backdrop and shadow.
   useEffect(() => {
@@ -31,13 +46,13 @@ export function Nav() {
 
   // Close menus on route change
   useEffect(() => {
-    setMega(false);
+    setMenu(null);
     setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
     const onNav = () => {
-      setMega(false);
+      setMenu(null);
       setOpen(false);
     };
     document.addEventListener("chm:navigate", onNav);
@@ -47,13 +62,23 @@ export function Nav() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMega(false);
+        setMenu(null);
         setOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  // Close a desktop dropdown when clicking anywhere outside the header.
+  useEffect(() => {
+    if (!menu) return;
+    const onDown = (e: PointerEvent) => {
+      if (header.current && !header.current.contains(e.target as Node)) setMenu(null);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [menu]);
 
   useEffect(() => {
     if (open) {
@@ -65,22 +90,31 @@ export function Nav() {
     }
   }, [open]);
 
-  // Entrance after intro
+  // Entrance after intro. The failsafe guarantees the nav can never stay hidden,
+  // even if the intro is interrupted before it signals that it finished.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const items = header.current!.querySelectorAll("[data-nav-item]");
-        const play = () =>
+        let played = false;
+        const play = () => {
+          if (played) return;
+          played = true;
           gsap.fromTo(
             items,
             { y: -30, autoAlpha: 0 },
             { y: 0, autoAlpha: 1, stagger: 0.06, duration: 1, ease: "expo.out", delay: 0.1 },
           );
+        };
         if (document.documentElement.dataset["intro"] === "play") {
           gsap.set(items, { autoAlpha: 0 });
           document.addEventListener("chm:intro-done", play, { once: true });
-          return () => document.removeEventListener("chm:intro-done", play);
+          const failsafe = window.setTimeout(play, 12000);
+          return () => {
+            document.removeEventListener("chm:intro-done", play);
+            window.clearTimeout(failsafe);
+          };
         }
         return undefined;
       });
@@ -89,16 +123,41 @@ export function Nav() {
     { scope: header },
   );
 
+  // If the visitor leaves the homepage mid-intro, show the nav right away.
+  useEffect(() => {
+    if (pathname !== "/" && document.documentElement.dataset["intro"] !== "play") {
+      const items = header.current?.querySelectorAll("[data-nav-item]");
+      if (items) gsap.set(items, { autoAlpha: 1, y: 0 });
+    }
+  }, [pathname]);
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
-  const servicesActive = serviceNav.some((s) => isActive(s.href)) || isActive("/what-we-do");
-
-  const openMega = () => {
-    window.clearTimeout(megaTimer.current);
-    setMega(true);
+  const menuActive = (id: MenuId) => {
+    if (id === "services")
+      return serviceNav.some((s) => isActive(s.href)) || isActive("/what-we-do");
+    return dropdownItems[id].some((s) => isActive(s.href));
   };
-  const closeMega = () => {
-    megaTimer.current = window.setTimeout(() => setMega(false), 160);
+
+  // How the open menu was opened: a click on a menu that hovering just opened should
+  // keep it open (not toggle it shut); a second click then closes it.
+  const openedBy = useRef<"hover" | "click">("click");
+  const openMenu = (id: MenuId) => {
+    window.clearTimeout(menuTimer.current);
+    if (menu !== id) openedBy.current = "hover";
+    setMenu(id);
+  };
+  const closeMenu = () => {
+    menuTimer.current = window.setTimeout(() => setMenu(null), 160);
+  };
+  const toggleMenu = (id: MenuId) => {
+    window.clearTimeout(menuTimer.current);
+    if (menu === id && openedBy.current === "hover") {
+      openedBy.current = "click";
+      return;
+    }
+    openedBy.current = "click";
+    setMenu(menu === id ? null : id);
   };
 
   return (
@@ -114,14 +173,14 @@ export function Nav() {
           <nav
             aria-label="Primary"
             className={clsx(
-              "relative flex h-[60px] items-center justify-between rounded-full pl-5 pr-2 transition-all duration-500 md:h-[64px] md:pl-6",
+              "relative flex h-[68px] items-center justify-between rounded-full pl-4 pr-2 transition-all duration-500 md:h-[76px] md:pl-6",
               // Always a dark, blurred backdrop so the cream logo and links stay legible
               // over light pages, light sections and busy photography alike.
               open
-                ? "bg-transparent"
+                ? "bg-ink"
                 : clsx(
                     "ring-1 ring-bone/10 backdrop-blur-xl backdrop-saturate-150",
-                    scrolled || mega
+                    scrolled || menu
                       ? "bg-ink/90 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)]"
                       : "bg-ink/80",
                   ),
@@ -131,54 +190,62 @@ export function Nav() {
               href="/"
               data-nav-item
               aria-label="CleverHouse Media — home"
-              className="relative z-10 block w-[150px] shrink-0 sm:w-[178px]"
+              className="relative z-10 block w-[190px] shrink-0 sm:w-[220px] xl:w-[244px]"
             >
               <Logo variant="light" priority />
             </Link>
 
-            <ul className="hidden items-center gap-1 lg:flex">
+            <ul className="hidden items-center gap-0.5 lg:flex">
               {primaryNav.map((item) =>
-                item.href === "/what-we-do" ? (
+                item.menu ? (
                   <li
-                    key={item.href}
+                    key={item.label}
                     data-nav-item
-                    onMouseEnter={openMega}
-                    onMouseLeave={closeMega}
+                    onMouseEnter={() => openMenu(item.menu!)}
+                    onMouseLeave={closeMenu}
                     className="relative"
                   >
                     <button
                       type="button"
-                      aria-expanded={mega}
-                      aria-controls="mega-menu"
-                      onClick={() => setMega((m) => !m)}
+                      aria-expanded={menu === item.menu}
+                      aria-controls={`menu-${item.menu}`}
+                      onClick={() => toggleMenu(item.menu!)}
                       className={clsx(
-                        "group flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] transition-colors xl:px-4",
-                        servicesActive ? "text-copper-300" : "text-bone/80 hover:text-bone",
+                        "group flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] transition-colors xl:px-3.5",
+                        menuActive(item.menu) ? "text-copper-300" : "text-bone/80 hover:text-bone",
                       )}
                     >
                       {item.label}
                       <Plus
                         size={14}
-                        className={clsx("transition-transform duration-500", mega && "rotate-45")}
+                        className={clsx(
+                          "transition-transform duration-500",
+                          menu === item.menu && "rotate-45",
+                        )}
                         aria-hidden="true"
                       />
                     </button>
+                    {item.menu !== "services" && (
+                      <Dropdown
+                        id={`menu-${item.menu}`}
+                        items={dropdownItems[item.menu]}
+                        open={menu === item.menu}
+                        isActive={isActive}
+                        alignRight={item.menu === "company"}
+                      />
+                    )}
                   </li>
                 ) : (
                   <li
                     key={item.href}
                     data-nav-item
-                    className={
-                      item.href === "/seo" || item.href === "/digital-marketing"
-                        ? "hidden xl:block"
-                        : undefined
-                    }
+                    className={item.wideOnly ? "hidden xl:block" : undefined}
                   >
                     <Link
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
                       className={clsx(
-                        "relative whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] transition-colors xl:px-4",
+                        "relative whitespace-nowrap rounded-full px-3 py-2 text-[0.9rem] transition-colors xl:px-3.5",
                         isActive(item.href) ? "text-copper-300" : "text-bone/80 hover:text-bone",
                       )}
                     >
@@ -224,14 +291,16 @@ export function Nav() {
               </button>
             </div>
 
-            {/* Mega menu */}
+            {/* Services mega menu */}
             <div
-              id="mega-menu"
-              onMouseEnter={openMega}
-              onMouseLeave={closeMega}
+              id="menu-services"
+              onMouseEnter={() => openMenu("services")}
+              onMouseLeave={closeMenu}
               className={clsx(
                 "absolute inset-x-0 top-[calc(100%+10px)] hidden overflow-hidden rounded-[28px] bg-ink-850/95 ring-1 ring-bone/10 backdrop-blur-xl transition-all duration-500 ease-out-expo lg:block",
-                mega ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0",
+                menu === "services"
+                  ? "visible translate-y-0 opacity-100"
+                  : "invisible -translate-y-3 opacity-0",
               )}
             >
               <div className="grid grid-cols-12 gap-6 p-6">
@@ -246,7 +315,7 @@ export function Nav() {
                   <Link
                     href="/what-we-do"
                     className="mt-8 inline-flex items-center gap-2 text-sm text-copper-200 link-line w-fit"
-                    tabIndex={mega ? 0 : -1}
+                    tabIndex={menu === "services" ? 0 : -1}
                   >
                     Explore all services <ArrowUpRight size={14} />
                   </Link>
@@ -256,16 +325,16 @@ export function Nav() {
                     <li key={s.href}>
                       <Link
                         href={s.href}
-                        tabIndex={mega ? 0 : -1}
+                        tabIndex={menu === "services" ? 0 : -1}
                         className={clsx(
-                          "group flex items-baseline justify-between rounded-xl px-4 py-2.5 transition-colors hover:bg-bone/5",
+                          "group flex items-baseline justify-between gap-4 rounded-xl px-4 py-2.5 transition-colors hover:bg-bone/5",
                           isActive(s.href) && "bg-bone/5",
                         )}
                       >
                         <span className="font-display text-[1.05rem] tracking-tight group-hover:text-copper-200">
                           {s.label}
                         </span>
-                        <span className="text-xs text-bone/45">{s.description}</span>
+                        <span className="text-right text-xs text-bone/45">{s.description}</span>
                       </Link>
                     </li>
                   ))}
@@ -284,11 +353,11 @@ export function Nav() {
                       <p className="label text-copper-200">Free evaluations</p>
                     </div>
                   </div>
-                  {resourceNav.slice(1, 3).map((r) => (
+                  {resourcesMenu.slice(2, 4).map((r) => (
                     <Link
                       key={r.href}
                       href={r.href}
-                      tabIndex={mega ? 0 : -1}
+                      tabIndex={menu === "services" ? 0 : -1}
                       className="flex items-center justify-between rounded-xl bg-bone/5 px-4 py-3 text-sm hover:bg-bone/10"
                     >
                       {r.label} <ArrowUpRight size={14} className="text-copper-300" />
@@ -303,6 +372,67 @@ export function Nav() {
 
       <MobileMenu open={open} isActive={isActive} />
     </>
+  );
+}
+
+/** Compact dropdown used by "Resources" and "We Are CHM". */
+function Dropdown({
+  id,
+  items,
+  open,
+  isActive,
+  alignRight,
+}: {
+  id: string;
+  items: NavItem[];
+  open: boolean;
+  isActive: (h: string) => boolean;
+  alignRight: boolean;
+}) {
+  return (
+    <div
+      id={id}
+      className={clsx(
+        "absolute top-full w-[320px] pt-4 transition-all duration-500 ease-out-expo",
+        alignRight ? "right-0" : "left-1/2 -translate-x-1/2",
+        open ? "visible opacity-100" : "invisible opacity-0",
+      )}
+    >
+      <ul
+        className={clsx(
+          "rounded-[24px] bg-ink-850/95 p-2 ring-1 ring-bone/10 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-transform duration-500 ease-out-expo",
+          open ? "translate-y-0" : "-translate-y-2",
+        )}
+      >
+        {items.map((it) => (
+          <li key={it.href}>
+            <Link
+              href={it.href}
+              tabIndex={open ? 0 : -1}
+              aria-current={isActive(it.href) ? "page" : undefined}
+              className={clsx(
+                "group flex items-center justify-between gap-4 rounded-2xl px-4 py-3 transition-colors hover:bg-bone/6",
+                isActive(it.href) && "bg-bone/6",
+              )}
+            >
+              <span>
+                <span className="block font-display text-[1.02rem] tracking-tight text-bone group-hover:text-copper-200">
+                  {it.label}
+                </span>
+                {it.description && (
+                  <span className="mt-0.5 block text-xs text-bone/50">{it.description}</span>
+                )}
+              </span>
+              <ArrowUpRight
+                size={15}
+                className="shrink-0 text-copper-300 opacity-0 transition-all duration-300 group-hover:opacity-100"
+                aria-hidden="true"
+              />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -348,7 +478,18 @@ function MobileMenu({ open, isActive }: { open: boolean; isActive: (h: string) =
     } else tl.current.timeScale(1.6).reverse();
   }, [open]);
 
-  const links = [{ label: "Home", href: "/" }, ...primaryNav];
+  const links = [
+    { label: "Home", href: "/" },
+    ...primaryNav
+      .filter((l) => l.menu !== "resources" && l.menu !== "company")
+      .map((l) => ({ label: l.label, href: l.href })),
+  ];
+
+  const groups: { title: string; items: NavItem[] }[] = [
+    { title: "Resources", items: resourcesMenu },
+    { title: "We Are CHM", items: companyMenu },
+    { title: "Services", items: serviceNav },
+  ];
 
   return (
     <div
@@ -368,7 +509,7 @@ function MobileMenu({ open, isActive }: { open: boolean; isActive: (h: string) =
       >
         <LogoMark />
       </div>
-      <div className="shell relative flex min-h-full flex-col pb-10 pt-28">
+      <div className="shell relative flex min-h-full flex-col pb-10 pt-32">
         <ul className="space-y-1">
           {links.map((l, i) => (
             <li key={l.href} className="overflow-hidden">
@@ -376,7 +517,7 @@ function MobileMenu({ open, isActive }: { open: boolean; isActive: (h: string) =
                 data-m-link
                 href={l.href}
                 className={clsx(
-                  "flex items-baseline gap-4 py-1 font-display text-[clamp(2.4rem,11vw,4.5rem)] font-medium leading-none tracking-[-0.04em]",
+                  "flex items-baseline gap-4 py-1 font-display text-[clamp(2.2rem,10vw,4.2rem)] font-medium leading-none tracking-[-0.04em]",
                   isActive(l.href) ? "text-copper-300" : "text-bone",
                 )}
               >
@@ -386,18 +527,26 @@ function MobileMenu({ open, isActive }: { open: boolean; isActive: (h: string) =
             </li>
           ))}
         </ul>
-        <div data-m-fade className="mt-10">
-          <p className="label text-bone/50">Services</p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {serviceNav.map((s) => (
-              <li key={s.href}>
-                <Link href={s.href} className="chip text-sm text-bone/85">
-                  {s.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {groups.map((g) => (
+          <div key={g.title} data-m-fade className="mt-9">
+            <p className="label text-bone/50">{g.title}</p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {g.items.map((s) => (
+                <li key={s.href + s.label}>
+                  <Link
+                    href={s.href}
+                    className={clsx(
+                      "chip text-sm",
+                      isActive(s.href) ? "text-copper-200" : "text-bone/85",
+                    )}
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
         <div data-m-fade className="mt-auto flex flex-col gap-4 pt-12">
           <Link href="/contact" className="btn btn-copper w-full">
             <span className="relative">Let’s Talk</span>

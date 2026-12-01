@@ -36,6 +36,9 @@ export function Splash() {
 
   useEffect(() => {
     if (document.documentElement.dataset["intro"] !== "play") setActive(false);
+    // Leaving the homepage mid-intro must still release the site: mark the intro done,
+    // unlock scrolling and tell the nav (and anything else waiting) to appear.
+    return () => finish();
   }, []);
 
   // Thought particles — lightweight 2D canvas so the film never waits on WebGL.

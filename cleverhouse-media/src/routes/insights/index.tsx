@@ -9,9 +9,9 @@ import { Reveal } from "../../components/motion/Motion";
 import { insights } from "../../content/insights";
 
 const metadata = {
-  title: "Insights & Resources",
+  title: "Beyond the Click — Our Blog",
   description:
-    "Practical guides on web design, SEO, digital marketing, and digital ecosystems from the CleverHouse Media team.",
+    "Practical guides on smart web design, SEO, digital marketing, and digital ecosystems from the CleverHouse Media team.",
   alternates: { canonical: "/insights" },
 };
 
@@ -22,7 +22,7 @@ function InsightsPage() {
       <PageHero
         variant="type"
         light
-        eyebrow="Insights & resources"
+        eyebrow="Beyond the Click · Our blog"
         title={
           <>
             Field notes for <span className="serif-accent text-copper-600">thinking ahead.</span>

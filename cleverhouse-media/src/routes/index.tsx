@@ -14,7 +14,7 @@ import { FinalCta } from "../components/home/FinalCta";
 const metadata = {
   title: { absolute: "CleverHouse Media — We build digital experiences that drive growth" },
   description:
-    "CleverHouse Media is a Texas-based digital agency specializing in strategic web design, comprehensive SEO, branding, and data-driven marketing that connects you with your ideal audience.",
+    "CleverHouse Media is a Texas-based digital agency specializing in smart web design, comprehensive SEO, branding, and data-driven marketing that connects you with your ideal audience.",
   alternates: { canonical: "/" },
 };
 

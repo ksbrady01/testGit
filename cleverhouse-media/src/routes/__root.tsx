@@ -16,6 +16,7 @@ import { NotFound } from "../components/layout/NotFound";
 import { SmoothScroll } from "../components/providers/SmoothScroll";
 import { Cursor } from "../components/providers/Cursor";
 import { PageTransition } from "../components/providers/PageTransition";
+import { ChatWidget } from "../components/chat/ChatWidget";
 import { site } from "../content/site";
 
 // Runs before first paint: decides whether the intro film plays (first visit to "/" this session)
@@ -40,7 +41,7 @@ const orgJsonLd = {
     { "@type": "Country", name: "United States" },
   ],
   knowsAbout: [
-    "Web design",
+    "Smart web design",
     "Web development",
     "Search engine optimization",
     "Digital marketing",
@@ -146,6 +147,7 @@ function RootDocument({ children }: { children: ReactNode }) {
         </SmoothScroll>
         <PageTransition />
         <Cursor />
+        <ChatWidget />
         <Scripts />
       </body>
     </html>

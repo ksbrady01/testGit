@@ -14,7 +14,7 @@ import clsx from "../lib/clsx";
 const metadata = {
   title: "What We Do",
   description:
-    "Web design and development, SEO, digital marketing, branding, social media, digital ecosystems, AI and automation, live concepts, and website and SEO evaluations — from one Texas-based team.",
+    "Smart web design and development, SEO, digital marketing, branding, social media, digital ecosystems, AI and automation, live concepts, and website and SEO evaluations — from one Texas-based team.",
   alternates: { canonical: "/what-we-do" },
 };
 

@@ -13,7 +13,7 @@ export type Insight = {
 export const insights: [Insight, ...Insight[]] = [
   {
     slug: "five-signs-your-website-is-holding-you-back",
-    category: "Web Design",
+    category: "Smart Web Design",
     title: "Five signs your website is holding your business back",
     excerpt:
       "Your website might look fine and still be costing you customers. Here’s what to look for — and what to do about it.",

@@ -18,6 +18,7 @@ import { Route as DigitalMarketingRouteImport } from './routes/digital-marketing
 import { Route as HostingSecurityRouteImport } from './routes/hosting-security'
 import { Route as LiveConceptsRouteImport } from './routes/live-concepts'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProcessRouteImport } from './routes/process'
 import { Route as SeoRouteImport } from './routes/seo'
@@ -26,6 +27,7 @@ import { Route as SupportRouteImport } from './routes/support'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WebsiteEvaluationRouteImport } from './routes/website-evaluation'
 import { Route as WhatWeDoRouteImport } from './routes/what-we-do'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as ApiInquiryRouteImport } from './routes/api/inquiry'
 import { Route as CaseStudiesIndexRouteImport } from './routes/case-studies/index'
 import { Route as CaseStudiesSlugRouteImport } from './routes/case-studies/$slug'
@@ -90,6 +92,11 @@ const PortfolioRoute = PortfolioRouteImport.update({
   path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -128,6 +135,11 @@ const WebsiteEvaluationRoute = WebsiteEvaluationRouteImport.update({
 const WhatWeDoRoute = WhatWeDoRouteImport.update({
   id: '/what-we-do',
   path: '/what-we-do',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiInquiryRoute = ApiInquiryRouteImport.update({
@@ -234,6 +246,7 @@ export interface FileRoutesByFullPath {
   '/hosting-security': typeof HostingSecurityRoute
   '/live-concepts': typeof LiveConceptsRoute
   '/portfolio': typeof PortfolioRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/seo': typeof SeoRoute
@@ -242,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/website-evaluation': typeof WebsiteEvaluationRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/api/chat': typeof ApiChatRoute
   '/api/inquiry': typeof ApiInquiryRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
@@ -271,6 +285,7 @@ export interface FileRoutesByTo {
   '/hosting-security': typeof HostingSecurityRoute
   '/live-concepts': typeof LiveConceptsRoute
   '/portfolio': typeof PortfolioRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/seo': typeof SeoRoute
@@ -279,6 +294,7 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/website-evaluation': typeof WebsiteEvaluationRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/api/chat': typeof ApiChatRoute
   '/api/inquiry': typeof ApiInquiryRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
@@ -309,6 +325,7 @@ export interface FileRoutesById {
   '/hosting-security': typeof HostingSecurityRoute
   '/live-concepts': typeof LiveConceptsRoute
   '/portfolio': typeof PortfolioRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/process': typeof ProcessRoute
   '/seo': typeof SeoRoute
@@ -317,6 +334,7 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/website-evaluation': typeof WebsiteEvaluationRoute
   '/what-we-do': typeof WhatWeDoRoute
+  '/api/chat': typeof ApiChatRoute
   '/api/inquiry': typeof ApiInquiryRoute
   '/case-studies/$slug': typeof CaseStudiesSlugRoute
   '/insights/$slug': typeof InsightsSlugRoute
@@ -348,6 +366,7 @@ export interface FileRouteTypes {
     | '/hosting-security'
     | '/live-concepts'
     | '/portfolio'
+    | '/pricing'
     | '/privacy'
     | '/process'
     | '/seo'
@@ -356,6 +375,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/website-evaluation'
     | '/what-we-do'
+    | '/api/chat'
     | '/api/inquiry'
     | '/case-studies/$slug'
     | '/insights/$slug'
@@ -385,6 +405,7 @@ export interface FileRouteTypes {
     | '/hosting-security'
     | '/live-concepts'
     | '/portfolio'
+    | '/pricing'
     | '/privacy'
     | '/process'
     | '/seo'
@@ -393,6 +414,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/website-evaluation'
     | '/what-we-do'
+    | '/api/chat'
     | '/api/inquiry'
     | '/case-studies/$slug'
     | '/insights/$slug'
@@ -422,6 +444,7 @@ export interface FileRouteTypes {
     | '/hosting-security'
     | '/live-concepts'
     | '/portfolio'
+    | '/pricing'
     | '/privacy'
     | '/process'
     | '/seo'
@@ -430,6 +453,7 @@ export interface FileRouteTypes {
     | '/terms'
     | '/website-evaluation'
     | '/what-we-do'
+    | '/api/chat'
     | '/api/inquiry'
     | '/case-studies/$slug'
     | '/insights/$slug'
@@ -460,6 +484,7 @@ export interface RootRouteChildren {
   HostingSecurityRoute: typeof HostingSecurityRoute
   LiveConceptsRoute: typeof LiveConceptsRoute
   PortfolioRoute: typeof PortfolioRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProcessRoute: typeof ProcessRoute
   SeoRoute: typeof SeoRoute
@@ -468,6 +493,7 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   WebsiteEvaluationRoute: typeof WebsiteEvaluationRoute
   WhatWeDoRoute: typeof WhatWeDoRoute
+  ApiChatRoute: typeof ApiChatRoute
   ApiInquiryRoute: typeof ApiInquiryRoute
   CaseStudiesSlugRoute: typeof CaseStudiesSlugRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
@@ -553,6 +579,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -607,6 +640,13 @@ declare module '@tanstack/react-router' {
       path: '/what-we-do'
       fullPath: '/what-we-do'
       preLoaderRoute: typeof WhatWeDoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/inquiry': {
@@ -748,6 +788,7 @@ const rootRouteChildren: RootRouteChildren = {
   HostingSecurityRoute: HostingSecurityRoute,
   LiveConceptsRoute: LiveConceptsRoute,
   PortfolioRoute: PortfolioRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProcessRoute: ProcessRoute,
   SeoRoute: SeoRoute,
@@ -756,6 +797,7 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   WebsiteEvaluationRoute: WebsiteEvaluationRoute,
   WhatWeDoRoute: WhatWeDoRoute,
+  ApiChatRoute: ApiChatRoute,
   ApiInquiryRoute: ApiInquiryRoute,
   CaseStudiesSlugRoute: CaseStudiesSlugRoute,
   InsightsSlugRoute: InsightsSlugRoute,

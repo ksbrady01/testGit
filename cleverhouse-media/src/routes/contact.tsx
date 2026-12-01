@@ -11,7 +11,7 @@ import { site } from "../content/site";
 const metadata = {
   title: "Contact — Start Your Project",
   description:
-    "Tell CleverHouse Media about your project. Web design, SEO, branding, marketing, and digital ecosystems — let’s build something worth talking about.",
+    "Tell CleverHouse Media about your project. Smart web design, SEO, branding, marketing, and digital ecosystems — let’s build something worth talking about.",
   alternates: { canonical: "/contact" },
 };
 

@@ -562,6 +562,10 @@ html[data-intro="play"] #chm-splash {
 html[data-intro="play"] body {
   overflow: hidden;
 }
+/* CHM Chat stays out of the way while the intro film plays */
+html[data-intro="play"] .chm-chat {
+  display: none;
+}
 
 /* Elements that animate in on load start hidden only when motion is allowed */
 html.motion-ok [data-enter] {

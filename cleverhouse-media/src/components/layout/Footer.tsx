@@ -66,7 +66,7 @@ export function Footer() {
       <div className="border-y border-bone/10 py-6">
         <Marquee speed={50}>
           {[
-            "Web Design",
+            "Smart Web Design",
             "SEO",
             "Digital Marketing",
             "Branding",
@@ -113,7 +113,11 @@ export function Footer() {
 
         <div className="mt-28 grid grid-cols-2 gap-x-6 gap-y-12 border-t border-bone/10 pt-14 md:grid-cols-12">
           <div className="col-span-2 md:col-span-4">
-            <Link href="/" className="block w-[200px]" aria-label="CleverHouse Media — home">
+            <Link
+              href="/"
+              className="block w-[260px] sm:w-[300px]"
+              aria-label="CleverHouse Media — home"
+            >
               <Logo variant="light" />
             </Link>
             <p className="mt-6 max-w-sm text-bone/65">

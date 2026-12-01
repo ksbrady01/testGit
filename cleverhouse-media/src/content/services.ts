@@ -16,12 +16,12 @@ export const services: Service[] = [
   {
     id: "web",
     index: "01",
-    title: "Web Design & Development",
+    title: "Smart Web Design & Development",
     short: "Websites",
     href: "/services/web-design-development",
     image: img.studioTeam,
     summary:
-      "Custom, responsive websites designed around your customers and engineered to convert — fast, accessible, and easy for your team to manage.",
+      "Smart websites built in three layers: AI powered, SEO driven, and designed for lead generation. Custom, responsive, fast, accessible, and easy for your team to manage.",
     points: [
       "Custom UI/UX design",
       "Responsive development",

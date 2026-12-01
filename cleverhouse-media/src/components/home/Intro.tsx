@@ -79,7 +79,7 @@ export function Intro() {
             />
             <Reveal kind="up" className="mt-12 space-y-6">
               <p className="text-ink/70">
-                We offer a comprehensive, end-to-end approach — web design, SEO, branding, and
+                We offer a comprehensive, end-to-end approach — smart web design, SEO, branding, and
                 digital strategy — focused on websites, apps, and brand experiences that are
                 results-oriented and crafted with care. We don&apos;t just build websites; we build
                 digital stories that make a difference.

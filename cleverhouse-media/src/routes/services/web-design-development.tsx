@@ -3,13 +3,14 @@ import { seo } from "../../lib/seo";
 import { ServiceDetail } from "../../components/sections/ServiceDetail";
 import { BrowserFrame, MockMobile, MockSite, PhoneFrame } from "../../components/work/Mockups";
 import { Parallax, Reveal } from "../../components/motion/Motion";
+import { SmartLayers } from "../../components/sections/SmartLayers";
 import { projects } from "../../content/projects";
 import { img } from "../../content/images";
 
 const metadata = {
-  title: "Website Design & Development",
+  title: "Smart Web Design & Development",
   description:
-    "Custom, responsive, conversion-focused websites from CleverHouse Media — UI/UX design, development, e-commerce, CMS integration, accessibility, and performance.",
+    "Smart websites from CleverHouse Media, built in three layers: AI powered, SEO driven, and designed for lead generation. UI/UX design, development, e-commerce, CMS integration, accessibility, and performance.",
   alternates: { canonical: "/services/web-design-development" },
 };
 
@@ -50,10 +51,10 @@ function WebDesignPage() {
   return (
     <ServiceDetail
       path="/services/web-design-development"
-      serviceType="Web Design and Development"
+      serviceType="Smart Web Design and Development"
       hero={{
         variant: "split",
-        eyebrow: "Web design & development",
+        eyebrow: "Smart web design & development",
         title: (
           <>
             Websites that look <span className="serif-accent text-copper-300">remarkable</span> and
@@ -61,14 +62,19 @@ function WebDesignPage() {
           </>
         ),
         intro:
-          "Beautiful, responsive, high-performing websites tailored to your brand — designed around your customers and engineered to turn visitors into leads, bookings, and sales.",
+          "We build smart websites: beautiful, responsive, high-performing sites that are AI powered, SEO driven, and engineered to turn visitors into leads, bookings, and sales.",
         image: img.studioDesk,
         imageAlt: "A designer working on a website layout",
         primary: { label: "Start a Website Project", href: "/contact" },
         secondary: { label: "Free website evaluation", href: "/website-evaluation" },
       }}
       statement="Your website is often the first conversation someone has with your business. It should answer their questions in seconds, earn their trust, and make the next step obvious — on every screen size."
-      signature={<DeviceShowcase />}
+      signature={
+        <>
+          <SmartLayers />
+          <DeviceShowcase />
+        </>
+      }
       capabilitiesTitle={
         <>
           Strategy, design, and code —{" "}
